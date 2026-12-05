@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../theme/theme_toggle_action.dart';
 
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final args =
     ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
 
@@ -15,8 +17,9 @@ class DetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
-        backgroundColor: Colors.deepOrange,
-        foregroundColor: Colors.white,
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -24,22 +27,29 @@ class DetailPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // «Картинка» — замещаем контейнером с иконкой
+              // «Картинка» — контейнер с иконкой, цвета из темы
               Container(
                 height: 200,
                 decoration: BoxDecoration(
-                  color: Colors.deepOrange.shade50,
+                  color: theme.colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.deepOrange, width: 2),
+                  border: Border.all(
+                    color: theme.colorScheme.primary,
+                    width: 2,
+                  ),
                 ),
                 child: Center(
-                  child: Icon(icon, size: 100, color: Colors.deepOrange),
+                  child: Icon(
+                    icon,
+                    size: 100,
+                    color: theme.colorScheme.primary,
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
               Text(
                 description,
-                style: const TextStyle(fontSize: 18),
+                style: theme.textTheme.bodyLarge,
               ),
               const SizedBox(height: 32),
               ElevatedButton.icon(
@@ -47,8 +57,6 @@ class DetailPage extends StatelessWidget {
                 icon: const Icon(Icons.arrow_back),
                 label: const Text('Вернуться назад'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
-                  foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(50),
                 ),
               ),

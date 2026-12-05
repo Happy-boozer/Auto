@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../routers.dart';
+import '../../theme/theme_toggle_action.dart';
 import 'bloc/home_bloc.dart';
 
 class HomePage extends StatefulWidget {
@@ -17,13 +18,10 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'AutoService',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.deepOrange,
-        foregroundColor: Colors.white,
+        title: const Text('AutoService'),
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
       body: _selectedIndex == 0 ? _buildHomeBody() : _buildProfileBody(),
       bottomNavigationBar: NavigationBar(
@@ -62,10 +60,16 @@ class _HomePageState extends State<HomePage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.error_outline,
-                      size: 64, color: Colors.red),
+                  Icon(
+                    Icons.error_outline,
+                    size: 64,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
                   const SizedBox(height: 16),
-                  Text(message, style: const TextStyle(fontSize: 16)),
+                  Text(
+                    message,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () => context
@@ -85,6 +89,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildLoadedBody(List brands) {
+    final theme = Theme.of(context);
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final isWide = constraints.maxWidth > 600;
@@ -100,14 +106,17 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'АВтоТор',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const Divider(),
-              const Text(
+              Text(
                 'Данное приложение позволит вам отслеживать состояние '
                     'вашего автомобиля во время ремонта в нашем сервисе',
+                style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: 16),
               GridView.builder(
@@ -125,14 +134,18 @@ class _HomePageState extends State<HomePage> {
                   return Card(
                     elevation: 4,
                     child: ListTile(
-                      leading: Icon(brand.icon, color: Colors.deepOrange),
+                      leading: Icon(brand.icon),
                       title: Text(
                         brand.title,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                      subtitle: Text(brand.shortDescription),
-                      trailing:
-                      const Icon(Icons.arrow_forward_ios, size: 16),
+                      subtitle: Text(
+                        brand.shortDescription,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                       onTap: () {
                         Navigator.pushNamed(
                           context,
@@ -149,11 +162,14 @@ class _HomePageState extends State<HomePage> {
                 },
               ),
               const SizedBox(height: 16),
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.star),
-                  SizedBox(width: 8),
-                  Text('Ильин А.Е. ИКБО-60-23'),
+                  Icon(Icons.star, color: theme.colorScheme.primary),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Ильин А.Е. ИКБО-60-23',
+                    style: theme.textTheme.bodyMedium,
+                  ),
                 ],
               ),
             ],
@@ -164,24 +180,34 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildProfileBody() {
+    final theme = Theme.of(context);
+
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CircleAvatar(
+          CircleAvatar(
             radius: 50,
-            backgroundColor: Colors.deepOrange,
-            child: Icon(Icons.person, size: 60, color: Colors.white),
+            backgroundColor: theme.colorScheme.primary,
+            child: Icon(
+              Icons.person,
+              size: 60,
+              color: theme.colorScheme.onPrimary,
+            ),
           ),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'Ильин А.Е.',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'ИКБО-60-23',
-            style: TextStyle(fontSize: 16, color: Colors.grey),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 32),
           ElevatedButton.icon(
@@ -190,10 +216,6 @@ class _HomePageState extends State<HomePage> {
             },
             icon: const Icon(Icons.edit),
             label: const Text('Редактировать профиль'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.black,
-              foregroundColor: Colors.white,
-            ),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(

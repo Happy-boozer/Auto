@@ -15,6 +15,7 @@ import 'package:auto/data/local/app_database.dart' as _i818;
 import 'package:auto/data/repositories/car_brand_repository_impl.dart' as _i380;
 import 'package:auto/domain/repositories/car_brand_repository.dart' as _i664;
 import 'package:auto/pages/home/bloc/home_bloc.dart' as _i735;
+import 'package:auto/theme/theme_cubit.dart' as _i762;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
@@ -25,6 +26,7 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    gh.factory<_i762.ThemeCubit>(() => _i762.ThemeCubit());
     gh.lazySingleton<_i818.AppDatabase>(() => _i818.AppDatabase());
     gh.lazySingleton<_i570.CarBrandLocalDataSource>(
       () => _i570.CarBrandLocalDataSource(gh<_i818.AppDatabase>()),
